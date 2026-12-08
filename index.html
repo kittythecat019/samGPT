@@ -76,7 +76,8 @@ body {
     width: 100%;
     height: 100%;
     display: block;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
     border-radius: 50%;
 }
 
@@ -271,12 +272,8 @@ body {
 
     <!-- AVATAR HEADER -->
     <div class="top-area">
-        <div class="avatar-large">
-            <img
-                class="avatar-image"
-                src="AVATAR_DATA_URI"
-                alt="SamGPT"
-            >
+        <div class="avatar-large">         
+             <img class="avatar-image" alt="SamGPT">
         </div>
     </div>
 
@@ -291,11 +288,8 @@ body {
         <div class="message-row">
 
             <div class="avatar-small">
-                <img
-                    class="avatar-image"
-                    src="AVATAR_DATA_URI"
-                    alt="SamGPT"
-                >
+       
+               <img class="avatar-image" alt="SamGPT">
             </div>
 
             <div class="bubble">
@@ -312,7 +306,7 @@ body {
         <input
             id="messageInput"
             type="text"
-            placeholder="Type a message..."
+            placeholder="type something :3"
             autocomplete="off"
         >
 
@@ -328,48 +322,49 @@ const form = document.getElementById('chatForm');
 const input = document.getElementById('messageInput');
 const messages = document.getElementById('messages');
 
+// ĐƯỜNG DẪN ẢNH AVATAR
+// Thay bằng Base64 hoặc đường dẫn ảnh của bạn.
+const AVATAR_URL = 'avatar.png';
+
 let meowCount = 0;
 let isReplying = false;
 
+// Gán ảnh cho các avatar có sẵn
+document.querySelectorAll('.avatar-image').forEach(image => {
+    image.src = AVATAR_URL;
+});
+
 // Tạo avatar bot
 function createAvatar() {
-
     const avatar = document.createElement('div');
     avatar.className = 'avatar-small';
 
     const image = document.createElement('img');
-
     image.className = 'avatar-image';
-    image.src = 'AVATAR_DATA_URI';
+    image.src = AVATAR_URL;
     image.alt = 'SamGPT';
 
     avatar.appendChild(image);
-
     return avatar;
 }
 
 // Thêm tin nhắn
 function addMessage(text, fromUser = false) {
-
     const row = document.createElement('div');
 
-    row.className = 'message-row' +
-        (fromUser ? ' user' : '');
+    row.className = 'message-row' + (fromUser ? ' user' : '');
 
     if (!fromUser) {
         row.appendChild(createAvatar());
     }
 
     const bubble = document.createElement('div');
-
     bubble.className = 'bubble';
     bubble.textContent = text;
 
     row.appendChild(bubble);
-
     messages.appendChild(row);
 
-    // Tự cuộn xuống cuối
     messages.scrollTo({
         top: messages.scrollHeight,
         behavior: 'smooth'
@@ -380,51 +375,31 @@ function addMessage(text, fromUser = false) {
 
 // SamGPT trả lời
 function samGPTReply() {
-
     if (isReplying) return;
 
     isReplying = true;
 
-    // Hiện trạng thái đang meow
-    const typing = addMessage(
-        'SamGPT is meowing...'
-    );
-
+    const typing = addMessage('SamGPT is meowing...');
     typing.classList.add('typing');
 
-    // Chờ ngẫu nhiên 1,2 - 2,3 giây
     const delay = 300 + Math.random() * 400;
 
     setTimeout(() => {
-
-        // Xóa trạng thái chờ
         typing.remove();
 
         meowCount++;
 
-        let reply;
-
-        // Mỗi 4 lần trả lời
-        if (meowCount % 4 === 0) {
-
-            reply = 'hmmm...meow';
-
-        } else {
-
-            reply = 'meow...';
-
-        }
+        const reply = meowCount % 4 === 0
+            ? 'hmmm...meow'
+            : 'meow...';
 
         addMessage(reply);
-
         isReplying = false;
-
     }, delay);
 }
 
 // Gửi tin nhắn
-form.addEventListener('submit', (event) => {
-
+form.addEventListener('submit', event => {
     event.preventDefault();
 
     const message = input.value.trim();
@@ -434,11 +409,8 @@ form.addEventListener('submit', (event) => {
     addMessage(message, true);
 
     input.value = '';
-
     samGPTReply();
-
     input.focus();
-
 });
 
 </script>
